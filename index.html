@@ -21,12 +21,12 @@ button,input{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padd
 </head>
 <body>
 <div class="wrap">
-  <header class="brand"><div class="logo">♟️</div><h1>ЛАРП ШАХМАТЫ</h1><p>Собери свою шахматную империю</p></header>
+  <header class="brand"><div class="logo">♟️</div><h1>ЛАРП ШАХМАТЫ</h1><p>От первой пешки до легенды шахматного трона</p></header>
 
   <section id="authScreen" class="card auth">
     <div class="tabs"><button id="loginTab" class="active" type="button">Войти</button><button id="registerTab" class="ghost" type="button">Регистрация</button></div>
     <form id="authForm">
-      <label id="nickWrap" class="field hidden">Игровой ник<input id="nickname" maxlength="18" placeholder="Например, GothamChess"></label>
+      <label id="nickWrap" class="field hidden">Игровой ник<input id="nickname" maxlength="18" placeholder="Например, KnightKing"></label>
       <label class="field">Email<input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
       <label class="field">Пароль<input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="Минимум 6 символов"></label>
       <button id="authSubmit" class="mainbtn" type="submit">Войти в игру</button>
@@ -36,29 +36,29 @@ button,input{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padd
   </section>
 
   <main id="gameScreen" class="hidden">
-    <div class="topbar"><div class="player">Игрок: <strong id="playerName">—</strong></div><div><button id="saveBtn" class="ghost">Сохранить</button> <button id="logoutBtn" class="ghost">Выйти</button></div></div>
+    <div class="topbar"><div class="player">Чемпион: <strong id="playerName">—</strong></div><div><button id="saveBtn" class="ghost">Сохранить</button> <button id="logoutBtn" class="ghost">Выйти</button></div></div>
     <div class="stats">
-      <div class="stat"><span>ЛАРП-очки</span><b id="coins">0</b></div>
+      <div class="stat"><span>Шахматные очки</span><b id="coins">0</b></div>
       <div class="stat"><span>За клик</span><b id="perClick">+1</b></div>
       <div class="stat"><span>В секунду</span><b id="perSec">0</b></div>
       <div class="stat"><span>Уровень</span><b id="level">1</b></div>
     </div>
     <div class="gamegrid">
-      <section class="card clickarea" id="clickArea"><div class="chessboard"></div><div id="pawn" class="bigpawn" role="button" aria-label="Нажми, чтобы заработать очки">♟️</div><div class="clicklabel">НАЖИМАЙ НА ФЕРЗЯ, ЗАРАБАТЫВАЙ ОЧКИ</div><div class="hint" id="comboText">Комбо: x1.0 · кликай с умом!</div><div class="meme-line" id="memeLine">♟️ Google en passant — Holy hell!</div></section>
-      <section class="card"><div class="paneltitle"><h2>🛒 Магазин прокачек</h2><span class="hint">15 улучшений</span></div><div id="shop" class="shoplist"></div></section>
+      <section class="card clickarea" id="clickArea"><div class="chessboard"></div><div id="pawn" class="bigpawn" role="button" aria-label="Нажми, чтобы заработать очки">♟️</div><div class="clicklabel">ЖМИ НА ПЕШКУ — СОБИРАЙ ОЧКИ И СТРОЙ СВОЮ ШАХМАТНУЮ ИМПЕРИЮ</div><div class="hint" id="comboText">Серия ходов: x1.0 · не сбавляй темп!</div><div class="meme-line" id="memeLine">♟️ Когда соперник зевнул ферзя, а ты уже видишь мат в три хода.</div></section>
+      <section class="card"><div class="paneltitle"><h2>🛒 Шахматная лаборатория</h2><span class="hint">15 улучшений</span></div><div id="shop" class="shoplist"></div></section>
     </div>
     <div class="lower">
-      <section class="mission"><h3>🎯 Задание дня</h3><p id="questText">Сделай 100 кликов</p><div class="progress"><i id="questBar"></i></div><p id="questProgress">0 / 100</p><button id="claimQuest" class="ghost" disabled>Забрать награду</button></section>
-      <section class="eventbox"><h3>🎲 Событие</h3><p id="eventText">Каждые несколько минут может появиться особое событие.</p><button id="eventBtn">Проверить удачу</button><p class="hint" id="eventCooldown">Бесплатная попытка раз в 60 секунд</p></section>
-      <section class="mission"><h3>🏆 Лидерборд</h3><div id="leaderboard"><p class="hint">Загружаем рейтинг...</p></div><p class="hint">Общий рейтинг игроков по очкам.</p></section>
+      <section class="mission"><h3>🎯 Испытание дня</h3><p id="questText">Сделай 100 ходов и получи бонус</p><div class="progress"><i id="questBar"></i></div><p id="questProgress">0 / 100</p><button id="claimQuest" class="ghost" disabled>Забрать награду</button></section>
+      <section class="eventbox"><h3>🎲 Случайная находка</h3><p id="eventText">На доске может обнаружиться забытый запас очков.</p><button id="eventBtn">Открыть сундук</button><p class="hint" id="eventCooldown">Новая попытка через 60 секунд</p></section>
+      <section class="mission"><h3>🏆 Таблица чемпионов</h3><div id="leaderboard"><p class="hint">Собираем таблицу чемпионов...</p></div><p class="hint">Кто собрал больше всего очков — тот и наверху.</p></section>
     </div>
     <section class="card meme-wall" style="margin-top:15px">
-      <div class="paneltitle"><h2>📜 Шахматный мем-архив</h2><span class="hint">Классика интернета</span></div>
+      <div class="paneltitle"><h2>📜 Шахматный зал славы мемов</h2><span class="hint">Знакомые ситуации за доской</span></div>
       <div class="meme-grid">
-        <div class="meme-tile"><b>♟️ GOOGLE EN PASSANT</b><span>HOLY HELL!</span><small>Когда соперник забыл про взятие на проходе.</small></div>
-        <div class="meme-tile"><b>🏰 SACRIFICES THE ROOOOOOK</b><span>🔥🔥🔥</span><small>Когда ладья отправляется в жертву ради атаки.</small></div>
-        <div class="meme-tile"><b>🧟 ACTUAL ZOMBIE</b><span>NEW RESPONSE JUST DROPPED</span><small>Шахматный мем-диалог, который никогда не заканчивается.</small></div>
-        <div class="meme-tile"><b>👑 BOBBY FISCHER MODE</b><span>PURE CHESS ENERGY</span><small>Режим легендарного чемпиона включён.</small></div>
+        <div class="meme-tile"><b>♟️ EN PASSANT</b><span>НЕ ПРОПУСТИ ВЗЯТИЕ НА ПРОХОДЕ</span><small>Когда пешка проходит мимо, но правила уже приготовили сюрприз.</small></div>
+        <div class="meme-tile"><b>🏰 SACRIFICES THE ROOOOOOK</b><span>ЛАДЬЯ БЫЛА ГОТОВА К ЭТОМУ</span><small>Когда жертва выглядит безумно, но за ней скрывается красивый мат.</small></div>
+        <div class="meme-tile"><b>💀 БЛУНДЕР НА РОВНОМ МЕСТЕ</b><span>ЭТО БЫЛО ЧАСТЬЮ ПЛАНА</span><small>Когда после идеальной партии внезапно отдаёшь ферзя одним ходом.</small></div>
+        <div class="meme-tile"><b>👑 BOBBY FISCHER MODE</b><span>ТОЛЬКО ШАХМАТЫ. НИЧЕГО ЛИШНЕГО.</span><small>Когда хочется играть так, будто на кону чемпионский титул.</small></div>
       </div>
     </section>
   </main>
@@ -75,43 +75,46 @@ const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes
 const $ = id => document.getElementById(id);
 let sb=null,user=null,profile=null,mode="login",coins=0,clicks=0,perClick=1,perSec=0,lastClick=0,lastEvent=0,questClaimed=false;
 const upgrades=[
- ["🪙","Google en passant",25,"+1 к клику · Holy hell!","click",1],
- ["🐴","En passant??",120,"+4 к клику","click",4],
- ["🏰","SACRIFICES THE ROOOOOOK",250,"+2 очка/сек · легендарный жертвенный ход","sec",2],
- ["⛪","Holy hell! Слон",650,"+7 к клику","click",7],
- ["👑","Bobby Fischer mode",1400,"+20 к клику","click",20],
- ["🏭","New response just dropped",2200,"+12 очков/сек","sec",12],
- ["🛡️","Actual zombie",5000,"+35 к клику","click",35],
- ["🚀","Google en passant 2: Electric Boogaloo",9000,"+45 очков/сек","sec",45],
- ["💎","The ROOOOOOK",18000,"+100 к клику","click",100],
- ["🌌","Botez gambit",35000,"+160 очков/сек","sec",160],
- ["🧙","GothamChess reaction",80000,"+450 к клику","click",450],
- ["🏛️","Bobby Fischer supremacy",150000,"+900 очков/сек","sec",900],
- ["🐉","Call an ambulance... but not for me",350000,"+1800 к клику","click",1800],
- ["🪐","En passant multiverse",750000,"+4200 очков/сек","sec",4200],
- ["♾️","THE SACRIFICE DIMENSION",2500000,"+15000 очков/сек","sec",15000]
+ ["🪙","Пешечный капитал",25,"+1 к клику · первый шаг к большому рейтингу","click",1],
+ ["🐴","Конный манёвр",120,"+4 к клику · конь выходит на охоту","click",4],
+ ["🏰","Жертва ладьи",250,"+2 очка/сек · рискованный размен приносит доход","sec",2],
+ ["⛪","Слоновая диагональ",650,"+7 к клику · контроль длинных диагоналей","click",7],
+ ["👑","Ферзевый разгон",1400,"+20 к клику · самая сильная фигура в деле","click",20],
+ ["🏭","Шахматный конвейер",2200,"+12 очков/сек · очки поступают автоматически","sec",12],
+ ["🛡️","Крепость короля",5000,"+35 к клику · надёжная защита превращается в силу","click",35],
+ ["🚀","Турнирный темп",9000,"+45 очков/сек · игра ускоряется с каждым ходом","sec",45],
+ ["💎","Бриллиантовый эндшпиль",18000,"+100 к клику · точность решает всё","click",100],
+ ["🌌","Батарея слонов",35000,"+160 очков/сек · две диагонали под контролем","sec",160],
+ ["🧙","Тихий промежуточный ход",80000,"+450 к клику · незаметный ход меняет позицию","click",450],
+ ["🏛️","Королевская рокировка",150000,"+900 очков/сек · король в безопасности, план работает","sec",900],
+ ["🐉","Охота на ферзя",350000,"+1800 к клику · сопернику некуда отступать","click",1800],
+ ["🪐","Комбинация века",750000,"+4200 очков/сек · серия точных ходов приносит богатство","sec",4200],
+ ["♾️","Легенда мировой арены",2500000,"+15000 очков/сек · вершина шахматной империи","sec",15000]
 ];
 let owned=Array(upgrades.length).fill(0);
 function say(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2200)}
 function fmt(n){return Math.floor(n).toLocaleString("ru-RU")}
 function render(){
  $("coins").textContent=fmt(coins);$("perClick").textContent="+"+fmt(perClick);$("perSec").textContent=fmt(perSec);
- $("level").textContent=1+Math.floor(Math.sqrt(clicks/50));$("comboText").textContent=`Комбо: x${combo.toFixed(1)} · кликай не чаще раза в 140 мс`;
+ $("level").textContent=1+Math.floor(Math.sqrt(clicks/50));$("comboText").textContent=`Серия: x${combo.toFixed(1)} · держи ритм и не отпускай серию`;
  $("shop").innerHTML=upgrades.map((u,i)=>{let cost=Math.floor(u[2]*Math.pow(1.18,owned[i]));return `<div class="upgrade"><div class="uinfo"><b>${u[0]} ${u[1]} <small>×${owned[i]}</small></b><small>${u[3]} · цена ${fmt(cost)}</small></div><button data-buy="${i}" ${coins<cost?"disabled":""}>Купить</button></div>`}).join("");
- $("questBar").style.width=Math.min(100,clicks/100*100)+"%";$("questProgress").textContent=`${Math.min(clicks,100)} / 100 кликов`;
+ $("questBar").style.width=Math.min(100,clicks/100*100)+"%";$("questProgress").textContent=`${Math.min(clicks,100)} / 100 ходов`;
  $("claimQuest").disabled=clicks<100||questClaimed;$("claimQuest").textContent=questClaimed?"Награда получена":"Забрать 500 очков";
 }
 let combo=1,comboCount=0;
 const chessMemes=[
- "♟️ Google en passant — Holy hell!",
- "🏰 SACRIFICES THE ROOOOOOK!",
- "🧟 Actual zombie! New response just dropped!",
- "👑 Bobby Fischer mode: activated.",
- "🐴 The knightmare begins.",
- "🔥 Call an exorcist! The bishop is diagonal!",
- "♟️ Every pawn has a dream.",
- "💀 Blunder? No, it was a 300 IQ gambit.",
- "🏆 GothamChess reaction: WHAT WAS THAT MOVE?!"
+ "♟️ Когда соперник сказал «изи», но ещё не заметил связку.",
+ "🏰 SACRIFICES THE ROOOOOOK — жертва ради красивой атаки!",
+ "👑 Бобби Фишер бы уже нашёл здесь лучший ход.",
+ "💀 Поставил мат в один… себе самому.",
+ "🐴 Конь пошёл гулять и случайно выиграл партию.",
+ "🔥 Когда движок показывает +8, а ты видишь только +0.",
+ "♟️ Пешка дошла до восьмой горизонтали. Время для коронации!",
+ "🤯 Соперник сделал ход — и вся твоя комбинация исчезла.",
+ "🏆 Brilliant move! Даже сам не понял, как это получилось.",
+ "🧠 План был гениальный. Жаль, что первый ход — зевок.",
+ "⚡ Блиц: думать некогда, нажимать часы — обязательно.",
+ "♜ Ладья на открытой линии чувствует себя как дома."
 ];
 let memeIndex=0;
 setInterval(()=>{memeIndex=(memeIndex+1)%chessMemes.length;const line=$("memeLine");if(line)line.textContent=chessMemes[memeIndex]},6500);
@@ -122,9 +125,9 @@ $("pawn").addEventListener("click",e=>{
  const pop=document.createElement("span");pop.className="gain";pop.textContent="+"+Math.floor(perClick*combo);pop.style.left=(e.offsetX||150)+"px";pop.style.top=(e.offsetY||100)+"px";$("clickArea").append(pop);setTimeout(()=>pop.remove(),750);
  render();if(clicks%50===0)say(chessMemes[Math.floor(Math.random()*chessMemes.length)]);scheduleSave();
 });
-$("shop").addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(!b)return;const i=+b.dataset.buy,u=upgrades[i],cost=Math.floor(u[2]*Math.pow(1.18,owned[i]));if(coins<cost)return;coins-=cost;owned[i]++;if(u[4]==="click")perClick+=u[5];else perSec+=u[5];say("Куплено: "+u[1]);render();scheduleSave()});
-$("claimQuest").onclick=()=>{if(clicks>=100&&!questClaimed){coins+=500;questClaimed=true;say("Задание выполнено! +500 очков");render();scheduleSave()}};
-$("eventBtn").onclick=()=>{const now=Date.now();if(now-lastEvent<60000){say("Событие ещё перезаряжается!");return}lastEvent=now;const bonus=Math.max(50,Math.floor(coins*.08)+100);coins+=bonus;$("eventText").textContent=`🎉 Удача! Ты нашёл сундук и получил ${fmt(bonus)} очков.`;$("eventCooldown").textContent="Следующая попытка через 60 секунд";say("Сундук найден: +"+fmt(bonus));render();scheduleSave()};
+$("shop").addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(!b)return;const i=+b.dataset.buy,u=upgrades[i],cost=Math.floor(u[2]*Math.pow(1.18,owned[i]));if(coins<cost)return;coins-=cost;owned[i]++;if(u[4]==="click")perClick+=u[5];else perSec+=u[5];say("Открыто улучшение: "+u[1]);render();scheduleSave()});
+$("claimQuest").onclick=()=>{if(clicks>=100&&!questClaimed){coins+=500;questClaimed=true;say("Испытание пройдено! +500 очков");render();scheduleSave()}};
+$("eventBtn").onclick=()=>{const now=Date.now();if(now-lastEvent<60000){say("Событие ещё перезаряжается!");return}lastEvent=now;const bonus=Math.max(50,Math.floor(coins*.08)+100);coins+=bonus;$("eventText").textContent=`🎉 Отличная находка! В тайнике оказалось ${fmt(bonus)} очков.`;$("eventCooldown").textContent="Следующий тайник откроется через 60 секунд";say("Тайник найден: +"+fmt(bonus));render();scheduleSave()};
 $("loginTab").onclick=()=>setMode("login");$("registerTab").onclick=()=>setMode("register");
 function setMode(m){mode=m;$("loginTab").classList.toggle("active",m==="login");$("loginTab").classList.toggle("ghost",m!=="login");$("registerTab").classList.toggle("active",m==="register");$("registerTab").classList.toggle("ghost",m!=="register");$("nickWrap").classList.toggle("hidden",m!=="register");$("authSubmit").textContent=m==="login"?"Войти в игру":"Создать аккаунт";$("authStatus").textContent=""}
 function status(t){$("authStatus").textContent=t}
@@ -141,14 +144,15 @@ $("authForm").onsubmit=async e=>{e.preventDefault();if(!configured){status("Сн
 };
 async function ensureProfile(nick){const {data:existing}=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();if(existing){profile=existing;return}
  const name=nick||user.user_metadata?.nickname||"Игрок";const {data,error}=await sb.from("profiles").insert({id:user.id,nickname:name,coins:0,clicks:0,per_click:1,per_sec:0,owned:owned,quest_claimed:false}).select().single();if(error)throw error;profile=data}
-async function enterGame(){await ensureProfile();loadProfile();$("authScreen").classList.add("hidden");$("gameScreen").classList.remove("hidden");$("playerName").textContent=profile.nickname;$("eventText").textContent="Нажми кнопку, чтобы попытать удачу и найти бонусный сундук!";render();await loadLeaderboard()}
+async function enterGame(){await ensureProfile();loadProfile();$("authScreen").classList.add("hidden");$("gameScreen").classList.remove("hidden");$("playerName").textContent=profile.nickname;$("eventText").textContent="На доске появился тайник. Попробуй забрать дополнительные очки!";render();await loadLeaderboard()}
 function loadProfile(){coins=Number(profile.coins)||0;clicks=Number(profile.clicks)||0;perClick=Number(profile.per_click)||1;perSec=Number(profile.per_sec)||0;owned=Array.isArray(profile.owned)&&profile.owned.length===upgrades.length?profile.owned:owned;questClaimed=!!profile.quest_claimed}
 async function save(){if(!user||!sb)return;const payload={coins:Math.floor(coins),clicks,per_click:perClick,per_sec:perSec,owned,quest_claimed:questClaimed,updated_at:new Date().toISOString()};const {error}=await sb.from("profiles").update(payload).eq("id",user.id);if(error)say("Не удалось сохранить: "+error.message);else{profile={...profile,...payload};}}
-let saveTimer;function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(save,1800)}
+let saveTimer=null;function scheduleSave(){if(saveTimer!==null)return;saveTimer=setTimeout(async()=>{saveTimer=null;await save()},1800)}
 $("saveBtn").onclick=save;$("logoutBtn").onclick=async()=>{await save();await sb.auth.signOut();user=null;$("gameScreen").classList.add("hidden");$("authScreen").classList.remove("hidden");status("Ты вышел из аккаунта.")};
-async function loadLeaderboard(){const {data,error}=await sb.from("profiles").select("nickname,coins").order("coins",{ascending:false}).limit(10);if(error){$("leaderboard").innerHTML='<p class="hint">Не удалось загрузить рейтинг. Проверь SQL и RLS.</p>';return}$("leaderboard").innerHTML=data.length?data.map((p,i)=>`<div class="leaderrow"><span><b class="rank">#${i+1}</b> ${escapeHtml(p.nickname)}</span><b>${fmt(p.coins)} ♟</b></div>`).join(""):'<p class="hint">Пока нет игроков. Стань первым!</p>'}
+async function loadLeaderboard(){const {data,error}=await sb.from("profiles").select("nickname,coins").order("coins",{ascending:false}).limit(10);if(error){$("leaderboard").innerHTML='<p class="hint">Не удалось загрузить рейтинг. Проверь SQL и RLS.</p>';return}$("leaderboard").innerHTML=data.length?data.map((p,i)=>`<div class="leaderrow"><span><b class="rank">#${i+1}</b> ${escapeHtml(p.nickname)}</span><b>${fmt(p.coins)} ♟</b></div>`).join(""):'<p class="hint">Пока здесь тихо. Стань первым чемпионом!</p>'}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 setInterval(()=>{if(user&&perSec>0){coins+=perSec;render();scheduleSave()}},1000);
+window.addEventListener("beforeunload",()=>{if(user&&saveTimer!==null){clearTimeout(saveTimer);saveTimer=null;save()}});
 setInterval(()=>{if(user)loadLeaderboard()},30000);
 if(configured){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);sb.auth.getSession().then(async({data})=>{if(data.session){user=data.session.user;try{await enterGame()}catch(e){status("Ошибка профиля: "+e.message)}}})}
 })();
