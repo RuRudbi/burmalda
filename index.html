@@ -1,30 +1,157 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-    <title>закроешь=гей</title>
-
-    <style>
-        body {
-            background-color: white;
-            color: black;
-            text-align: center;
-        }
-
-        h1 {
-            color: black;
-            font-size: 40px;
-        }
-
-        button {
-            background-color: gray;
-            padding: 10px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЛАРП ШАХМАТЫ</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#100d1d;--panel:#1c1730;--panel2:#251e3d;--gold:#ffd36a;--gold2:#ffad42;--text:#f8f2ff;--muted:#b9afcf;--line:#393052;--green:#8ee6b0;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#40305f 0,#171127 45%,#0d0a16 100%);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:12px 16px;font-weight:800;color:#21152c;background:linear-gradient(135deg,var(--gold),var(--gold2));transition:.15s}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.ghost{background:#302746;color:var(--text);border:1px solid var(--line)}.danger{background:#522b3c;color:#ffdce5;border:1px solid #81445b}
+.wrap{width:min(1120px,94%);margin:auto;padding:28px 0 55px}.brand{text-align:center;margin:10px 0 25px}.brand .logo{font-size:clamp(35px,7vw,62px);filter:drop-shadow(0 5px 20px #f4bd5944)}.brand h1{font-size:clamp(24px,5vw,42px);margin:0;color:var(--gold);letter-spacing:2px}.brand p{color:var(--muted);margin:7px 0}
+.card{background:linear-gradient(145deg,#211a37ee,#171327ee);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 16px 45px #0005}
+.auth{max-width:460px;margin:30px auto}.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{flex:1}.tabs .active{background:var(--gold);color:#21152c}.field{display:block;margin:13px 0;color:var(--muted);font-size:14px}.field input{display:block;width:100%;margin-top:7px;background:#100d1d;border:1px solid var(--line);border-radius:12px;padding:13px;color:white;outline:none}.field input:focus{border-color:var(--gold)}.auth .mainbtn{width:100%;margin-top:10px}.hint{font-size:13px;color:var(--muted);line-height:1.5}.status{min-height:20px;color:var(--gold);font-size:13px;margin-top:12px}.hidden{display:none!important}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.player{color:var(--muted)}.player strong{color:var(--gold)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}.stat{background:#211a37;border:1px solid var(--line);border-radius:17px;padding:15px;text-align:center}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{display:block;font-size:clamp(18px,3vw,27px);color:var(--gold);margin-top:5px}
+.gamegrid{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.clickarea{text-align:center;position:relative;overflow:hidden;min-height:355px;display:flex;flex-direction:column;align-items:center;justify-content:center}.chessboard{position:absolute;inset:0;opacity:.09;pointer-events:none;background-image:linear-gradient(45deg,#fff 25%,transparent 25%),linear-gradient(-45deg,#fff 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#fff 75%),linear-gradient(-45deg,transparent 75%,#fff 75%);background-size:46px 46px;background-position:0 0,0 23px,23px -23px,-23px 0}.clickarea>*:not(.chessboard){position:relative}.bigpawn{font-size:clamp(105px,20vw,170px);line-height:1;background:none;padding:0;filter:drop-shadow(0 8px 20px #ffd36a55);user-select:none}.bigpawn:active{transform:scale(.94)}.clicklabel{color:var(--muted);margin:7px 0}.gain{position:absolute!important;color:var(--gold);font-size:22px;font-weight:900;pointer-events:none;animation:float .7s ease-out forwards}.meme-line{position:relative;margin-top:13px;padding:10px 14px;border:1px dashed #77618f;border-radius:12px;background:#171327bb;color:#e9d8ff;font-weight:800;font-size:13px;max-width:95%;min-height:38px}@keyframes float{to{transform:translateY(-70px);opacity:0}}
+.paneltitle{display:flex;justify-content:space-between;align-items:center;margin:0 0 13px}.paneltitle h2{font-size:19px;margin:0}.shoplist{display:grid;gap:9px}.upgrade{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#171327;border:1px solid var(--line);border-radius:14px;padding:11px}.upgrade .uinfo{min-width:0}.upgrade b{display:block;font-size:14px}.upgrade small{color:var(--muted);font-size:12px}.upgrade button{white-space:nowrap;padding:9px 11px;font-size:12px}
+.lower{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-top:15px}.mission,.eventbox{background:#211a37;border:1px solid var(--line);border-radius:17px;padding:16px}.mission h3,.eventbox h3{margin:0 0 9px;font-size:16px}.mission p,.eventbox p{font-size:13px;color:var(--muted);line-height:1.45}.progress{height:8px;background:#100d1d;border-radius:20px;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));width:0}.leaderrow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.leaderrow:last-child{border:0}.rank{color:var(--gold);font-weight:900}.meme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.meme-tile{background:#171327;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:7px;min-height:125px}.meme-tile b{color:var(--gold);font-size:13px}.meme-tile span{font-weight:900;font-size:12px;color:#e6c8ff}.meme-tile small{color:var(--muted);font-size:11px;line-height:1.4}@media(max-width:780px){.meme-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:420px){.meme-grid{grid-template-columns:1fr}}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2c2343;border:1px solid var(--gold);border-radius:14px;padding:12px 18px;box-shadow:0 8px 30px #0008;z-index:5;text-align:center}
+@media(max-width:780px){.gamegrid{grid-template-columns:1fr}.lower{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.lower{grid-template-columns:1fr}.card{padding:15px}.upgrade{align-items:flex-start}.upgrade button{padding:8px}}
+</style>
 </head>
-
 <body>
-    <h1>ты гей если закроешь вкладку</h1>
-    <p>ч слишкам крутой для этого мира✌✌✌✌</p>
-    <button>бурмалда</button>
+<div class="wrap">
+  <header class="brand"><div class="logo">♟️</div><h1>ЛАРП ШАХМАТЫ</h1><p>Собери свою шахматную империю</p></header>
+
+  <section id="authScreen" class="card auth">
+    <div class="tabs"><button id="loginTab" class="active" type="button">Войти</button><button id="registerTab" class="ghost" type="button">Регистрация</button></div>
+    <form id="authForm">
+      <label id="nickWrap" class="field hidden">Игровой ник<input id="nickname" maxlength="18" placeholder="Например, GothamChess"></label>
+      <label class="field">Email<input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+      <label class="field">Пароль<input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="Минимум 6 символов"></label>
+      <button id="authSubmit" class="mainbtn" type="submit">Войти в игру</button>
+    </form>
+    <div id="authStatus" class="status" role="status"></div>
+    <p class="hint">Аккаунт нужен, чтобы сохранять прогресс и участвовать в общем рейтинге. Не используй пароль от других важных аккаунтов.</p>
+  </section>
+
+  <main id="gameScreen" class="hidden">
+    <div class="topbar"><div class="player">Игрок: <strong id="playerName">—</strong></div><div><button id="saveBtn" class="ghost">Сохранить</button> <button id="logoutBtn" class="ghost">Выйти</button></div></div>
+    <div class="stats">
+      <div class="stat"><span>ЛАРП-очки</span><b id="coins">0</b></div>
+      <div class="stat"><span>За клик</span><b id="perClick">+1</b></div>
+      <div class="stat"><span>В секунду</span><b id="perSec">0</b></div>
+      <div class="stat"><span>Уровень</span><b id="level">1</b></div>
+    </div>
+    <div class="gamegrid">
+      <section class="card clickarea" id="clickArea"><div class="chessboard"></div><div id="pawn" class="bigpawn" role="button" aria-label="Нажми, чтобы заработать очки">♟️</div><div class="clicklabel">НАЖИМАЙ НА ФЕРЗЯ, ЗАРАБАТЫВАЙ ОЧКИ</div><div class="hint" id="comboText">Комбо: x1.0 · кликай с умом!</div><div class="meme-line" id="memeLine">♟️ Google en passant — Holy hell!</div></section>
+      <section class="card"><div class="paneltitle"><h2>🛒 Магазин прокачек</h2><span class="hint">15 улучшений</span></div><div id="shop" class="shoplist"></div></section>
+    </div>
+    <div class="lower">
+      <section class="mission"><h3>🎯 Задание дня</h3><p id="questText">Сделай 100 кликов</p><div class="progress"><i id="questBar"></i></div><p id="questProgress">0 / 100</p><button id="claimQuest" class="ghost" disabled>Забрать награду</button></section>
+      <section class="eventbox"><h3>🎲 Событие</h3><p id="eventText">Каждые несколько минут может появиться особое событие.</p><button id="eventBtn">Проверить удачу</button><p class="hint" id="eventCooldown">Бесплатная попытка раз в 60 секунд</p></section>
+      <section class="mission"><h3>🏆 Лидерборд</h3><div id="leaderboard"><p class="hint">Загружаем рейтинг...</p></div><p class="hint">Общий рейтинг игроков по очкам.</p></section>
+    </div>
+    <section class="card meme-wall" style="margin-top:15px">
+      <div class="paneltitle"><h2>📜 Шахматный мем-архив</h2><span class="hint">Классика интернета</span></div>
+      <div class="meme-grid">
+        <div class="meme-tile"><b>♟️ GOOGLE EN PASSANT</b><span>HOLY HELL!</span><small>Когда соперник забыл про взятие на проходе.</small></div>
+        <div class="meme-tile"><b>🏰 SACRIFICES THE ROOOOOOK</b><span>🔥🔥🔥</span><small>Когда ладья отправляется в жертву ради атаки.</small></div>
+        <div class="meme-tile"><b>🧟 ACTUAL ZOMBIE</b><span>NEW RESPONSE JUST DROPPED</span><small>Шахматный мем-диалог, который никогда не заканчивается.</small></div>
+        <div class="meme-tile"><b>👑 BOBBY FISCHER MODE</b><span>PURE CHESS ENERGY</span><small>Режим легендарного чемпиона включён.</small></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+(() => {
+// Вставь сюда Project URL из Supabase → Data API.
+// Вставь сюда Publishable key из Supabase → API Keys.
+// Используй только публичный Publishable key, НЕ Secret/service_role.
+const SUPABASE_URL = "https://oasdhlxzggngnppuatvv.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Gk9D6BkIk_cUBWPU_WfRag_aM3W3LP8";
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("ВСТАВЬТЕ") && !SUPABASE_ANON_KEY.includes("ВСТАВЬТЕ");
+const $ = id => document.getElementById(id);
+let sb=null,user=null,profile=null,mode="login",coins=0,clicks=0,perClick=1,perSec=0,lastClick=0,lastEvent=0,questClaimed=false;
+const upgrades=[
+ ["🪙","Google en passant",25,"+1 к клику · Holy hell!","click",1],
+ ["🐴","En passant??",120,"+4 к клику","click",4],
+ ["🏰","SACRIFICES THE ROOOOOOK",250,"+2 очка/сек · легендарный жертвенный ход","sec",2],
+ ["⛪","Holy hell! Слон",650,"+7 к клику","click",7],
+ ["👑","Bobby Fischer mode",1400,"+20 к клику","click",20],
+ ["🏭","New response just dropped",2200,"+12 очков/сек","sec",12],
+ ["🛡️","Actual zombie",5000,"+35 к клику","click",35],
+ ["🚀","Google en passant 2: Electric Boogaloo",9000,"+45 очков/сек","sec",45],
+ ["💎","The ROOOOOOK",18000,"+100 к клику","click",100],
+ ["🌌","Botez gambit",35000,"+160 очков/сек","sec",160],
+ ["🧙","GothamChess reaction",80000,"+450 к клику","click",450],
+ ["🏛️","Bobby Fischer supremacy",150000,"+900 очков/сек","sec",900],
+ ["🐉","Call an ambulance... but not for me",350000,"+1800 к клику","click",1800],
+ ["🪐","En passant multiverse",750000,"+4200 очков/сек","sec",4200],
+ ["♾️","THE SACRIFICE DIMENSION",2500000,"+15000 очков/сек","sec",15000]
+];
+let owned=Array(upgrades.length).fill(0);
+function say(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2200)}
+function fmt(n){return Math.floor(n).toLocaleString("ru-RU")}
+function render(){
+ $("coins").textContent=fmt(coins);$("perClick").textContent="+"+fmt(perClick);$("perSec").textContent=fmt(perSec);
+ $("level").textContent=1+Math.floor(Math.sqrt(clicks/50));$("comboText").textContent=`Комбо: x${combo.toFixed(1)} · кликай не чаще раза в 140 мс`;
+ $("shop").innerHTML=upgrades.map((u,i)=>{let cost=Math.floor(u[2]*Math.pow(1.18,owned[i]));return `<div class="upgrade"><div class="uinfo"><b>${u[0]} ${u[1]} <small>×${owned[i]}</small></b><small>${u[3]} · цена ${fmt(cost)}</small></div><button data-buy="${i}" ${coins<cost?"disabled":""}>Купить</button></div>`}).join("");
+ $("questBar").style.width=Math.min(100,clicks/100*100)+"%";$("questProgress").textContent=`${Math.min(clicks,100)} / 100 кликов`;
+ $("claimQuest").disabled=clicks<100||questClaimed;$("claimQuest").textContent=questClaimed?"Награда получена":"Забрать 500 очков";
+}
+let combo=1,comboCount=0;
+const chessMemes=[
+ "♟️ Google en passant — Holy hell!",
+ "🏰 SACRIFICES THE ROOOOOOK!",
+ "🧟 Actual zombie! New response just dropped!",
+ "👑 Bobby Fischer mode: activated.",
+ "🐴 The knightmare begins.",
+ "🔥 Call an exorcist! The bishop is diagonal!",
+ "♟️ Every pawn has a dream.",
+ "💀 Blunder? No, it was a 300 IQ gambit.",
+ "🏆 GothamChess reaction: WHAT WAS THAT MOVE?!"
+];
+let memeIndex=0;
+setInterval(()=>{memeIndex=(memeIndex+1)%chessMemes.length;const line=$("memeLine");if(line)line.textContent=chessMemes[memeIndex]},6500);
+$("pawn").addEventListener("click",e=>{
+ const now=Date.now();if(now-lastClick<140)return;
+ if(now-lastClick<850){comboCount=Math.min(10,comboCount+1)}else comboCount=0;
+ combo=1+Math.min(.5,comboCount*.05);lastClick=now;clicks++;coins+=Math.floor(perClick*combo);
+ const pop=document.createElement("span");pop.className="gain";pop.textContent="+"+Math.floor(perClick*combo);pop.style.left=(e.offsetX||150)+"px";pop.style.top=(e.offsetY||100)+"px";$("clickArea").append(pop);setTimeout(()=>pop.remove(),750);
+ render();if(clicks%50===0)say(chessMemes[Math.floor(Math.random()*chessMemes.length)]);scheduleSave();
+});
+$("shop").addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(!b)return;const i=+b.dataset.buy,u=upgrades[i],cost=Math.floor(u[2]*Math.pow(1.18,owned[i]));if(coins<cost)return;coins-=cost;owned[i]++;if(u[4]==="click")perClick+=u[5];else perSec+=u[5];say("Куплено: "+u[1]);render();scheduleSave()});
+$("claimQuest").onclick=()=>{if(clicks>=100&&!questClaimed){coins+=500;questClaimed=true;say("Задание выполнено! +500 очков");render();scheduleSave()}};
+$("eventBtn").onclick=()=>{const now=Date.now();if(now-lastEvent<60000){say("Событие ещё перезаряжается!");return}lastEvent=now;const bonus=Math.max(50,Math.floor(coins*.08)+100);coins+=bonus;$("eventText").textContent=`🎉 Удача! Ты нашёл сундук и получил ${fmt(bonus)} очков.`;$("eventCooldown").textContent="Следующая попытка через 60 секунд";say("Сундук найден: +"+fmt(bonus));render();scheduleSave()};
+$("loginTab").onclick=()=>setMode("login");$("registerTab").onclick=()=>setMode("register");
+function setMode(m){mode=m;$("loginTab").classList.toggle("active",m==="login");$("loginTab").classList.toggle("ghost",m!=="login");$("registerTab").classList.toggle("active",m==="register");$("registerTab").classList.toggle("ghost",m!=="register");$("nickWrap").classList.toggle("hidden",m!=="register");$("authSubmit").textContent=m==="login"?"Войти в игру":"Создать аккаунт";$("authStatus").textContent=""}
+function status(t){$("authStatus").textContent=t}
+$("authForm").onsubmit=async e=>{e.preventDefault();if(!configured){status("Сначала подключи Supabase: вставь Project URL и anon public key в код. Инструкция — рядом с файлом.");return}
+ const email=$("email").value.trim(),password=$("password").value,nick=$("nickname").value.trim();
+ $("authSubmit").disabled=true;status("Подключаемся...");
+ try{
+  if(mode==="register"){
+   if(nick.length<3){status("Ник должен содержать минимум 3 символа.");return}
+   const {data,error}=await sb.auth.signUp({email,password,options:{data:{nickname:nick}}});if(error)throw error;
+   if(data.session){user=data.user;await ensureProfile(nick);await enterGame()}else status("Проверь почту и подтверди регистрацию, затем войди.");
+  }else{const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;user=data.user;await enterGame()}
+ }catch(err){status(err.message||"Не удалось выполнить вход.")}finally{$("authSubmit").disabled=false}
+};
+async function ensureProfile(nick){const {data:existing}=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();if(existing){profile=existing;return}
+ const name=nick||user.user_metadata?.nickname||"Игрок";const {data,error}=await sb.from("profiles").insert({id:user.id,nickname:name,coins:0,clicks:0,per_click:1,per_sec:0,owned:owned,quest_claimed:false}).select().single();if(error)throw error;profile=data}
+async function enterGame(){await ensureProfile();loadProfile();$("authScreen").classList.add("hidden");$("gameScreen").classList.remove("hidden");$("playerName").textContent=profile.nickname;$("eventText").textContent="Нажми кнопку, чтобы попытать удачу и найти бонусный сундук!";render();await loadLeaderboard()}
+function loadProfile(){coins=Number(profile.coins)||0;clicks=Number(profile.clicks)||0;perClick=Number(profile.per_click)||1;perSec=Number(profile.per_sec)||0;owned=Array.isArray(profile.owned)&&profile.owned.length===upgrades.length?profile.owned:owned;questClaimed=!!profile.quest_claimed}
+async function save(){if(!user||!sb)return;const payload={coins:Math.floor(coins),clicks,per_click:perClick,per_sec:perSec,owned,quest_claimed:questClaimed,updated_at:new Date().toISOString()};const {error}=await sb.from("profiles").update(payload).eq("id",user.id);if(error)say("Не удалось сохранить: "+error.message);else{profile={...profile,...payload};}}
+let saveTimer;function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(save,1800)}
+$("saveBtn").onclick=save;$("logoutBtn").onclick=async()=>{await save();await sb.auth.signOut();user=null;$("gameScreen").classList.add("hidden");$("authScreen").classList.remove("hidden");status("Ты вышел из аккаунта.")};
+async function loadLeaderboard(){const {data,error}=await sb.from("profiles").select("nickname,coins").order("coins",{ascending:false}).limit(10);if(error){$("leaderboard").innerHTML='<p class="hint">Не удалось загрузить рейтинг. Проверь SQL и RLS.</p>';return}$("leaderboard").innerHTML=data.length?data.map((p,i)=>`<div class="leaderrow"><span><b class="rank">#${i+1}</b> ${escapeHtml(p.nickname)}</span><b>${fmt(p.coins)} ♟</b></div>`).join(""):'<p class="hint">Пока нет игроков. Стань первым!</p>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+setInterval(()=>{if(user&&perSec>0){coins+=perSec;render();scheduleSave()}},1000);
+setInterval(()=>{if(user)loadLeaderboard()},30000);
+if(configured){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);sb.auth.getSession().then(async({data})=>{if(data.session){user=data.session.user;try{await enterGame()}catch(e){status("Ошибка профиля: "+e.message)}}})}
+})();
+</script>
 </body>
 </html>
